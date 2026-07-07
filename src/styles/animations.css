@@ -1,0 +1,321 @@
+/* === GLITCH === */
+@keyframes glitch-anim {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-3px, 2px);
+  }
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(2px, -2px);
+  }
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-2px, 3px);
+  }
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(3px, -1px);
+  }
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(-3px, 1px);
+  }
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(2px, -3px);
+  }
+}
+
+@keyframes glitch-skew {
+  0% {
+    transform: skew(-2deg);
+  }
+  20% {
+    transform: skew(4deg);
+  }
+  40% {
+    transform: skew(-3deg);
+  }
+  60% {
+    transform: skew(2deg);
+  }
+  80% {
+    transform: skew(-4deg);
+  }
+  100% {
+    transform: skew(1deg);
+  }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+  color: var(--color-black);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  color: var(--color-magenta);
+  z-index: -1;
+  text-shadow: 2px 0 var(--color-cyan);
+}
+
+.glitch::after {
+  color: var(--color-cyan);
+  z-index: -2;
+  text-shadow: -2px 0 var(--color-magenta);
+}
+
+.glitch--active::before {
+  animation: glitch-anim 350ms infinite linear alternate-reverse;
+}
+
+.glitch--active::after {
+  animation: glitch-anim 450ms infinite linear alternate-reverse;
+}
+
+/* === PULSE === */
+@keyframes pulse-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.pulse {
+  animation: pulse-scale 1s var(--t-bounce) infinite;
+}
+
+/* === SHAKE === */
+@keyframes shake-hard {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  10% {
+    transform: translate(-10px, -6px) rotate(-1.5deg);
+  }
+  20% {
+    transform: translate(10px, 4px) rotate(1.5deg);
+  }
+  30% {
+    transform: translate(-8px, 8px) rotate(-1deg);
+  }
+  40% {
+    transform: translate(8px, -8px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-12px, 2px) rotate(-2deg);
+  }
+  60% {
+    transform: translate(12px, -2px) rotate(2deg);
+  }
+  70% {
+    transform: translate(-6px, 10px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(6px, -10px) rotate(1deg);
+  }
+  90% {
+    transform: translate(-4px, 4px) rotate(-0.5deg);
+  }
+}
+
+.shake {
+  animation: shake-hard 600ms ease-in-out;
+}
+
+/* === WIGGLE === */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.wiggle {
+  animation: wiggle 1.2s ease-in-out infinite;
+}
+
+/* === FLICKER === */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41.99% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0;
+  }
+  43% {
+    opacity: 1;
+  }
+  47.99% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0;
+  }
+  49% {
+    opacity: 1;
+  }
+}
+
+.flicker {
+  animation: flicker 4s linear infinite;
+}
+
+/* === BLINK === */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+/* === FLOAT === */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.float {
+  animation: float-up 3s ease-in-out infinite;
+}
+
+/* === SPIN === */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes spin-fast {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-fast {
+  animation: spin-fast 3s linear infinite;
+}
+
+/* === FLASH === */
+@keyframes flash {
+  0%,
+  100% {
+    background: var(--phase-color);
+  }
+  50% {
+    background: var(--color-white);
+  }
+}
+
+.flash {
+  animation: flash 200ms steps(2, end) 3;
+}
+
+/* === MARQUEE === */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+/* === FADE IN === */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 400ms var(--t-bounce) both;
+}
+
+/* === SLIDE IN === */
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%) rotate(-5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-left {
+  animation: slide-in-left 500ms var(--t-bounce) both;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%) rotate(5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-right {
+  animation: slide-in-right 500ms var(--t-bounce) both;
+}

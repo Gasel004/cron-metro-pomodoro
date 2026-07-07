@@ -1,0 +1,76 @@
+:root {
+  /* === COLORES BRUTALISTAS === */
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Fases */
+  --color-work: #ff1744;
+  --color-work-dark: #b00020;
+  --color-short-break: #ffea00;
+  --color-short-break-dark: #c7b800;
+  --color-long-break: #2962ff;
+  --color-long-break-dark: #0039cb;
+
+  /* Acentos */
+  --color-acid-green: #00e676;
+  --color-magenta: #ff00ff;
+  --color-cyan: #00e5ff;
+  --color-orange: #ff6d00;
+
+  /* Fondo */
+  --bg-paper: #fff8e7;
+  --bg-paper-dark: #ffe8b0;
+
+  /* === TIPOGRAFÍA === */
+  --font-display: 'Archivo Black', 'Anton', sans-serif;
+  --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  /* === BORDES Y SOMBRAS === */
+  --border-thick: 6px solid var(--color-black);
+  --border-thicker: 10px solid var(--color-black);
+  --border-thickest: 14px solid var(--color-black);
+
+  --shadow-stamp-sm: 4px 4px 0 var(--color-black);
+  --shadow-stamp: 8px 8px 0 var(--color-black);
+  --shadow-stamp-lg: 12px 12px 0 var(--color-black);
+  --shadow-stamp-xl: 16px 16px 0 var(--color-black);
+
+  --shadow-stamp-magenta: 8px 8px 0 var(--color-magenta);
+  --shadow-stamp-cyan: 8px 8px 0 var(--color-cyan);
+  --shadow-stamp-green: 8px 8px 0 var(--color-acid-green);
+
+  /* === ESPACIADO === */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* === TIMING === */
+  --t-snap: 80ms cubic-bezier(0.95, 0.05, 0.795, 0.035);
+  --t-bounce: 350ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --t-glitch: 120ms steps(2, end);
+}
+
+[data-phase='work'] {
+  --phase-color: var(--color-work);
+  --phase-color-dark: var(--color-work-dark);
+  --phase-shadow: var(--shadow-stamp-magenta);
+  --phase-bg: var(--color-work);
+}
+
+[data-phase='short-break'] {
+  --phase-color: var(--color-short-break);
+  --phase-color-dark: var(--color-short-break-dark);
+  --phase-shadow: var(--shadow-stamp-cyan);
+  --phase-bg: var(--color-short-break);
+}
+
+[data-phase='long-break'] {
+  --phase-color: var(--color-long-break);
+  --phase-color-dark: var(--color-long-break-dark);
+  --phase-shadow: var(--shadow-stamp-green);
+  --phase-bg: var(--color-long-break);
+}
