@@ -1,4 +1,4 @@
-# 🛑 Pomodoro para estudií
+# Pomodoro para estudií
 
 Cronómetro Pomodoro con estética brutalista maximalista, hecho con React + Vite.
 
