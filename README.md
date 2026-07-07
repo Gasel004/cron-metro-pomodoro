@@ -1,6 +1,6 @@
-# 🛑 Pomodoro Brutalista
+# 🛑 Pomodoro para estudií
 
-Cronómetro Pomodoro con estética brutalista maximalista. Construido con React + Vite.
+Cronómetro Pomodoro con estética brutalista maximalista, hecho con React + Vite.
 
 ## Requisitos
 
@@ -21,12 +21,6 @@ npm run dev
 
 Abre [http://localhost:5173](http://localhost:5173).
 
-## Producción
-
-```bash
-npm run build
-npm run preview
-```
 
 ## Funcionalidades
 

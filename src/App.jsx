@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import confetti from 'canvas-confetti'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Timer } from './components/Timer/Timer'
@@ -60,6 +60,7 @@ export default function App() {
   }, [stats.lastResetDate, setStats])
 
   const audio = useAudio({ enabled: prefs.soundEnabled })
+  const { isAlarmPlaying, stopAlarm } = audio
 
   const onPhaseComplete = useCallback(
     (oldPhase, newPhase) => {
@@ -208,6 +209,43 @@ export default function App() {
           </div>
         </footer>
       </div>
+
+      <AnimatePresence>
+        {isAlarmPlaying && (
+          <motion.div
+            initial={{ scale: 0, rotate: -20, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+            exit={{ scale: 0, rotate: 20, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 12 }}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 100,
+              display: 'grid',
+              placeItems: 'center',
+              background: 'rgba(0,0,0,0.6)',
+              pointerEvents: isAlarmPlaying ? 'auto' : 'none'
+            }}
+          >
+            <button
+              className="btn"
+              onClick={stopAlarm}
+              style={{
+                background: 'var(--color-work)',
+                color: 'var(--color-white)',
+                fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+                padding: '1.5rem 3rem',
+                border: 'var(--border-thickest)',
+                boxShadow: 'var(--shadow-stamp-xl)',
+                transform: 'rotate(-3deg)',
+                minWidth: 320
+              }}
+            >
+              🔇 SILENCIAR
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

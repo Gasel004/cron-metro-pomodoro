@@ -1,7 +1,9 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { audioGenerator } from '../utils/audioGenerator'
 
 export function useAudio({ enabled }) {
+  const [isAlarmPlaying, setIsAlarmPlaying] = useState(false)
+
   useEffect(() => {
     const init = () => audioGenerator.init()
     window.addEventListener('pointerdown', init, { once: true })
@@ -10,6 +12,12 @@ export function useAudio({ enabled }) {
       window.removeEventListener('pointerdown', init)
       window.removeEventListener('keydown', init)
     }
+  }, [])
+
+  useEffect(() => {
+    audioGenerator.onAlarmChange(playing => {
+      setIsAlarmPlaying(playing)
+    })
   }, [])
 
   const play = useCallback(
@@ -21,5 +29,10 @@ export function useAudio({ enabled }) {
     [enabled]
   )
 
-  return { play }
+  const stopAlarm = useCallback(() => {
+    audioGenerator.stopAlarm()
+    setIsAlarmPlaying(false)
+  }, [])
+
+  return { play, stopAlarm, isAlarmPlaying }
 }
