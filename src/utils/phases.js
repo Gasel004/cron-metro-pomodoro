@@ -14,11 +14,9 @@ export const PHASE_MOTIVATION = {
   [PHASES.WORK]: [
     '¡A TRABAJAR!',
     '¡CONCÉNTRATE!',
-    '¡DALE QUE VAS!',
+    '¡!',
     '¡NO PARES!',
-    '¡FOCO TOTAL!',
-    '¡A POR ELLO!',
-    '¡ROMPELA!'
+    'ATENCIÓN TOTAL!',
   ],
   [PHASES.SHORT_BREAK]: [
     '¡DESCANSA!',
@@ -33,7 +31,7 @@ export const PHASE_MOTIVATION = {
     '¡LO LOGRASTE!',
     '¡MERECIDO!',
     '¡A RECARGAR!',
-    '¡VAMOS CON TODO!'
+    '¡VAMOS DE NUEVO!'
   ]
 }
 
